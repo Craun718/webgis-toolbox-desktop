@@ -21,7 +21,7 @@ jobs:
       matrix:
         include:
           - name: linux-x86_64
-            os: ubuntu-latest
+            os: ubuntu-22.04
             binary: target/release/webgis-toolbox
           - name: windows-x86_64
             os: windows-latest
@@ -49,6 +49,20 @@ jobs:
 
       - name: Build release
         run: cargo build --release --locked
+
+      - name: Verify Ubuntu 22.04 glibc compatibility
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          binary='${{ matrix.binary }}'
+          required=$(LC_ALL=C readelf --version-info --wide "$binary" |
+            sed -n '/Version needs section/,$p' |
+            grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' | sed 's/^GLIBC_//' | sort -Vu | tail -n 1)
+          echo "Highest required glibc version: $required (limit: 2.35)"
+          if [[ $(printf '%s\n' "$required" 2.35 | sort -V | tail -n 1) != 2.35 ]]; then
+            echo 'Linux binary requires a newer glibc than Ubuntu 22.04 provides.' >&2
+            exit 1
+          fi
 
       - name: Test CJK font loading
         run: cargo test --release --locked --bin webgis-toolbox app::fonts::tests
