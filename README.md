@@ -22,7 +22,7 @@ The egui interface uses Glow; on Linux, it supports Wayland and X11. The app aut
 
 Download the archive for your platform from [GitHub Releases](https://github.com/Craun718/webgis-toolbox-desktop/releases). Extract the whole archive so that `fonts/` stays next to the executable.
 
-The Linux x86-64 release targets Ubuntu 22.04 LTS (glibc 2.35) as its minimum Ubuntu version. CI builds on `ubuntu-22.04` and checks the binary’s glibc requirements.
+The Linux x86-64 release targets Ubuntu 22.04 LTS (glibc 2.35) as its minimum Ubuntu version. CI builds on `ubuntu-22.04`.
 
 ## Tools
 

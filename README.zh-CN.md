@@ -18,7 +18,7 @@ cargo run --locked
 
 在 [GitHub Releases](https://github.com/Craun718/webgis-toolbox-desktop/releases) 下载对应平台的压缩包，完整解压，保留可执行文件旁的 `fonts/` 目录。
 
-Linux x86-64 发布包的最低 Ubuntu 兼容目标为 Ubuntu 22.04 LTS（glibc 2.35）。CI 使用 `ubuntu-22.04` 构建并检查可执行文件所需的 glibc 版本。
+Linux x86-64 发布包的最低 Ubuntu 兼容目标为 Ubuntu 22.04 LTS（glibc 2.35）。CI 使用 `ubuntu-22.04` 构建。
 
 ## 工具
 
